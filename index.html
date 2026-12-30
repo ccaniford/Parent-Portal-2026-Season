@@ -1233,6 +1233,60 @@
     .bowl-poster { width: 100%; height: 230px; object-fit: cover; object-position: center 26%; }
     .type-card.bowl-card .type-label { font-size: 1.9rem; }
   }
+
+  /* ─── RELIAQUEST BOWL THEME (detail page only) ───────────────── */
+  #view-detail.bowl-theme {
+    --bowl-navy: #0a1b2b;
+    --bowl-blue: #0d3556;
+    --bowl-sky: #1a6c99;
+    --bowl-link: #0b6a9e;
+    --bowl-teal: #1aa6a3;
+    --bowl-ice: #F1F8FC;
+    --bowl-line: #CFE2EE;
+  }
+  .game-hero-poster {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.25rem;
+    height: calc(100% - 2.5rem);
+    width: auto;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.28);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+    z-index: 1;
+  }
+  #view-detail.bowl-theme .game-hero {
+    background: linear-gradient(135deg, var(--bowl-navy) 0%, var(--bowl-blue) 55%, var(--bowl-sky) 100%);
+    padding-right: 11rem;
+    border-bottom: 4px solid var(--bowl-teal);
+  }
+  #view-detail.bowl-theme .game-hero::after { display: none; }
+  #view-detail.bowl-theme .game-hero-eyebrow,
+  #view-detail.bowl-theme .game-hero-meta-label { color: #8fd3f5; }
+  #view-detail.bowl-theme .notes-box {
+    background: rgba(26,108,153,0.07);
+    border-color: rgba(26,108,153,0.28);
+    border-left-color: var(--bowl-teal);
+  }
+  #view-detail.bowl-theme .notes-box .notes-label { color: var(--bowl-link); }
+  #view-detail.bowl-theme .info-card {
+    background: var(--bowl-ice);
+    border-color: var(--bowl-line);
+    border-top: 3px solid var(--bowl-teal);
+  }
+  #view-detail.bowl-theme .info-card-header { border-bottom-color: var(--bowl-line); }
+  #view-detail.bowl-theme .info-card-title { color: var(--bowl-navy); }
+  #view-detail.bowl-theme .info-label { color: #4d6c82; }
+  #view-detail.bowl-theme .info-value a { color: var(--bowl-link); }
+  #view-detail.bowl-theme .itinerary-table th { border-bottom-color: var(--bowl-line); }
+  #view-detail.bowl-theme .itinerary-table td { border-bottom-color: #E1EDF5; }
+  #view-detail.bowl-theme .itinerary-table .time-col { color: var(--bowl-link); }
+  #view-detail.bowl-theme .map-item-title { color: var(--bowl-navy); border-bottom-color: var(--bowl-teal); }
+  #view-detail.bowl-theme .back-btn:hover { border-color: var(--bowl-sky); }
+  @media (max-width: 700px) {
+    .game-hero-poster { display: none !important; }
+    #view-detail.bowl-theme .game-hero { padding-right: 2rem; }
+  }
 </style>
 </head>
 <body>
@@ -1346,6 +1400,7 @@
 
       <!-- HERO -->
       <div class="game-hero">
+        <img class="game-hero-poster" id="dh-poster" alt="ReliaQuest Bowl poster" style="display:none">
         <div class="game-hero-eyebrow" id="dh-eyebrow"></div>
         <div class="game-hero-title" id="dh-title"></div>
         <div class="game-hero-meta">
@@ -2690,6 +2745,17 @@ function showGameDetail(gameId) {
   const detailBack = document.getElementById('detail-back-btn');
   detailBack.textContent = g.type === 'bowl' ? '← Back' : '← Back to Games';
   detailBack.onclick = g.type === 'bowl' ? () => goHome() : () => showGameList(g.type);
+
+  // ReliaQuest Bowl theme (scoped to the bowl page only)
+  document.getElementById('view-detail').classList.toggle('bowl-theme', g.type === 'bowl');
+  const heroPoster = document.getElementById('dh-poster');
+  const bowlPosterSrc = document.querySelector('.bowl-poster');
+  if (g.type === 'bowl' && bowlPosterSrc) {
+    heroPoster.src = bowlPosterSrc.src;
+    heroPoster.style.display = '';
+  } else {
+    heroPoster.style.display = 'none';
+  }
 
   setBreadcrumb(g.type, g);
   showView('view-detail');
